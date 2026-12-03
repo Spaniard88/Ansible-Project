@@ -5,29 +5,35 @@
   tasks:
 
     - name: Check CPU usage is below 90%
-      shell: |
+      ansible.builtin.shell: |
+        set -o pipefail
         top -bn1 | grep "Cpu(s)" | awk '{print 100 - $8}'
+      args:
+        executable: /bin/bash
       register: cpu_usage
       changed_when: false
 
     - name: Fail if CPU usage is 90% or higher
-      fail:
+      ansible.builtin.fail:
         msg: "CPU usage is {{ cpu_usage.stdout }}%, which exceeds the 90% threshold."
       when: cpu_usage.stdout | float >= 90
 
     - name: Check root filesystem free space
-      shell: |
+      ansible.builtin.shell: |
+        set -o pipefail
         df -h / | awk 'NR==2 {gsub("%","",$5); print 100-$5}'
+      args:
+        executable: /bin/bash
       register: disk_free
       changed_when: false
 
     - name: Fail if free disk space is below 10%
-      fail:
+      ansible.builtin.fail:
         msg: "Free disk space is {{ disk_free.stdout }}%, which is below the 10% threshold."
       when: disk_free.stdout | int < 10
 
     - name: Check internet connectivity
-      uri:
+      ansible.builtin.uri:
         url: https://www.redhat.com/en
         method: GET
         status_code: 200
@@ -35,8 +41,9 @@
       register: internet_check
 
     - name: Display success message
-      debug:
+      ansible.builtin.debug:
         msg:
           - "CPU usage: {{ cpu_usage.stdout }}%"
           - "Free disk space: {{ disk_free.stdout }}%"
           - "Internet connectivity check passed."
+

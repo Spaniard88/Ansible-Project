@@ -36,3 +36,4 @@
           - "Apache service: Running"
           - "Website HTTP status: {{ website_check.status }}"
           - "Post-deployment validation completed successfully."
+

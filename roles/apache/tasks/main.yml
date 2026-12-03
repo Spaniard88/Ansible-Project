@@ -5,8 +5,8 @@
 
 - name: Deploy website
   ansible.builtin.copy:
-    src: "{{ website_file }}"
-    dest: "{{ website_destination }}"
+    src: "{{ apache_website_file }}"
+    dest: "{{ apache_website_destination }}"
     owner: root
     group: root
     mode: "0644"
@@ -31,7 +31,7 @@
 
 - name: Allow web traffic through firewall
   ansible.posix.firewalld:
-    service: "{{ firewall_service }}"
+    service: "{{ apache_firewall_service }}"
     permanent: true
     state: enabled
     immediate: true

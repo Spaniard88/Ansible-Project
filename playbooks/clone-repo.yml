@@ -1,6 +1,6 @@
 - name: Clone GitHub repository
   hosts: localhost
-  become: yes
+  become: true
 
   tasks:
     - name: Clone Repository
