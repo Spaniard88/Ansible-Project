@@ -1,5 +1,5 @@
- apache_package: httpd
- apache_service: httpd
- apache_website_destination: /var/www/html/index.html
- apache_website_file: Seans_Website_Ver2.html
- apache_firewall_service: http
+apache_package: httpd
+apache_service: httpd
+apache_website_destination: /var/www/html/index.html
+apache_website_file: Seans_Website_Ver2.html
+apache_firewall_service: http

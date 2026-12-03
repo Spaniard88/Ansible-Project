@@ -46,4 +46,3 @@
           - "CPU usage: {{ cpu_usage.stdout }}%"
           - "Free disk space: {{ disk_free.stdout }}%"
           - "Internet connectivity check passed."
-
