@@ -1,13 +1,13 @@
 - name: Install required packages
-  hosts: websevers
+  hosts: webservers
   gather_facts: false
   become: true
 
   tasks:
-     - name: Ensure packages are installed
-       ansible.builtin.dnf:
-         name:
-           - git
-           - vim
-           - wget
-         state: present
+    - name: Ensure packages are installed
+      ansible.builtin.dnf:
+        name:
+          - git
+          - vim
+          - wget
+        state: present
